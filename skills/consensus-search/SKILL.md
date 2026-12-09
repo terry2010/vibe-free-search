@@ -13,16 +13,22 @@ You have three MCP tools from the `free-search` server. They are zero-config: no
 - `fetch` — fetch a URL and get its main content as clean markdown.
 - `probe` — live health probe: which engines work right now, latency, failure classes.
 
-## When to prefer these over built-in search
+## How to call search — default first, fan-out sparingly
 
-1. **Consensus verification** — the unique capability. When correctness matters (library versions, API signatures, security-sensitive facts), call `search` with `engine: "all"`. Results hit by multiple independent engines rank higher — a URL appearing in several independent indexes is meaningfully more trustworthy than any single engine's top hit. No built-in search can answer "how many independent engines agree?"
-2. **Built-in search unavailable or degraded** — some hosts gate search behind specific model providers or subscriptions. These tools work regardless of which model you are.
-3. **Reading the actual page** — snippets are lossy. When the answer matters, `fetch` the top candidates and read the real content.
+**Default: plain `search` with just a query.** The fallback chain already handles engine failures automatically — one engine answers, fast and quota-cheap. This is the right call for the large majority of queries.
+
+**`engine: "all"` (fan-out consensus) is a heavy weapon — use it sparingly, only when correctness is critical** (library versions, API signatures, security-sensitive facts). It fires every keyless engine at once: latency of the slowest engine, and it burns the anonymous quota of ALL of them in a single call. Using it for everyday queries wastes the shared free tiers and is noticeably slower. Never use it more than once per task unless the first fan-out genuinely failed.
+
+Other reasons to prefer these tools over built-in search:
+
+1. **Built-in search unavailable or degraded** — some hosts gate search behind specific model providers or subscriptions. These tools work regardless of which model you are.
+2. **Reading the actual page** — snippets are lossy. When the answer matters, `fetch` the top candidates and read the real content.
 
 ## When NOT to use consensus fan-out
 
-- **Time-sensitive queries** (breaking news, just-released versions). Consensus structurally favors older, well-established pages — a URL must be crawled by multiple indexes before it can appear in multiple engines. For freshness-sensitive questions use single-engine search or the host's built-in instead.
-- Simple lookups where one snippet suffices — don't burn the latency budget.
+- **Anything time-sensitive** (breaking news, just-released versions). Consensus structurally favors older, well-established pages — a URL must be crawled by multiple indexes before it can appear in multiple engines. For freshness-sensitive questions use plain search (optionally with `timeRange`) or the host's built-in instead.
+- **Simple lookups** where one snippet suffices — fan-out costs 5x the latency and quota for zero benefit here.
+- **Casual exploration** — if you are not going to compare engine agreement in the answer, you did not need consensus.
 
 ## Practical notes
 
