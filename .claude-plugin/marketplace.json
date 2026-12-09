@@ -9,7 +9,7 @@
       "name": "free-search",
       "source": "./",
       "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out \u2014 no API key, no account, works with any model.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
