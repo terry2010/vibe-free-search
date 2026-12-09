@@ -14,6 +14,12 @@ Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Verify in
 
 **Headless/programmatic usage note**: vibe denies all tool calls by default in `-p` mode. For automation or QA, pass `--auto-approve --trust` (interactive sessions use the normal approval prompt, or pick a policy: `ask` / `accept-edits` / `smart-approve` / `auto-approve`).
 
+**QA / evaluation note**: vibe ships a builtin Mistral-cloud web connector (`web_search` / `open_url`) which is aggressively rate-limited on free tiers and competes with MCP tools for the model's attention. When testing or benchmarking this integration, disable it so results reflect the real chain:
+
+```bash
+vibe --disabled-tools web_search --disabled-tools open_url
+```
+
 ## Bonus: runs fully local with omlx
 
 Vibe natively supports custom OpenAI-compatible providers, so the whole stack can run on a local model — zero API cost:
