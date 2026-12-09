@@ -4,13 +4,15 @@
 
 ## Install (verified path)
 
-Vibe consumes MCP servers through direct user configuration:
+Install as a local plugin — this delivers the tools **and** the bundled skill (usage guidance for the agent):
 
 ```bash
-vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=free-mcp-search
+git clone https://github.com/terry2010/vibe-free-search ~/.vibe/plugins/free-search
 ```
 
-Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Verify inside a session: the tools `search`, `fetch` and `probe` become available to the agent.
+Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `search`, `fetch` and `probe`. Requires Node.js — the MCP server runs via `npx -y free-mcp-search` (first launch downloads it, cold-start can take a minute on slow networks).
+
+**Fallback without the skill**: direct MCP config — `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=free-mcp-search`. Same tools, but no usage-guidance skill.
 
 **Headless/programmatic usage note**: vibe denies all tool calls by default in `-p` mode. For automation or QA, pass `--auto-approve --trust` (interactive sessions use the normal approval prompt, or pick a policy: `ask` / `accept-edits` / `smart-approve` / `auto-approve`).
 
