@@ -1,7 +1,7 @@
 {
   "name": "free-search",
   "displayName": "Free Search \u2014 keyless multi-engine web search",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out \u2014 no API key, no account, works with any model.",
   "author": {
     "name": "terry2010"
