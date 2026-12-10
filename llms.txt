@@ -1,0 +1,29 @@
+# vibe-free-search
+
+> Mistral Vibe plugin for keyless multi-engine web search — free search/fetch/probe tools, no API keys. Part of the free-search family.
+
+In plain words: this gives Mistral Vibe (the terminal coding agent) free web search via 25 keyless engines with cooldown-aware failover.
+
+## Install
+
+- Verified path: `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=free-mcp-search` — lands in ~/.vibe/config.toml
+- The plugin-repo format tracks vibe's experimental plugin harness; the MCP direct config is the proven install path
+
+## Use
+
+- Permissions: vibe has four approval levels; for unattended runs use `--auto-approve --trust`
+- Works with local OpenAI-compatible models (omlx) — reasoning_field_name interlocks cleanly
+
+## Key facts
+
+- 25 keyless engines; engines that soft-block or rate-limit cool down automatically
+- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Live per-engine health probe built in — ask the agent which search engines are alive in your network
+- Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
+
+## Family links
+
+- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-core — shared engine-chain library
+- https://github.com/terry2010/free-search-cli — terminal CLI shell
