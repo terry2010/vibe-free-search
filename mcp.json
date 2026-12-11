@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "web": {
+    "free-search": {
       "command": "npx",
       "args": [
         "-y",
