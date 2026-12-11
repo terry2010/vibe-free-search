@@ -1,5 +1,11 @@
 # free-search for Mistral Vibe
 
+[![npm](https://img.shields.io/npm/v/free-mcp-search?label=mcp%20server)](https://www.npmjs.com/package/free-mcp-search)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
+[![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
+
+
 **Zero-config web search for Mistral Vibe.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model — including local ones. *(Unofficial community integration, not affiliated with Mistral AI.)*
 
 ## Install (verified path)
