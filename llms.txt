@@ -6,7 +6,7 @@ In plain words: this gives Mistral Vibe (the terminal coding agent) free web sea
 
 ## Install
 
-- Verified path: `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=free-mcp-search` — lands in ~/.vibe/config.toml
+- Verified path: `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp` — lands in ~/.vibe/config.toml
 - The plugin-repo format tracks vibe's experimental plugin harness; the MCP direct config is the proven install path
 
 ## Use
@@ -24,6 +24,6 @@ In plain words: this gives Mistral Vibe (the terminal coding agent) free web sea
 
 ## Family links
 
-- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
 - https://github.com/terry2010/free-search-core — shared engine-chain library
 - https://github.com/terry2010/free-search-cli — terminal CLI shell
