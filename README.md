@@ -10,16 +10,16 @@ Install as a local plugin — this delivers the tools **and** the bundled skill 
 git clone https://github.com/terry2010/vibe-free-search ~/.vibe/plugins/free-search
 ```
 
-Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `search`, `fetch` and `probe`. Requires Node.js — the MCP server runs via `npx -y free-mcp-search` (first launch downloads it, cold-start can take a minute on slow networks).
+Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `free_search`, `free_fetch` and `free_search_test`. Requires Node.js — the MCP server runs via `npx -y free-mcp-search` (first launch downloads it, cold-start can take a minute on slow networks).
 
 **Fallback without the skill**: direct MCP config — `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=free-mcp-search`. Same tools, but no usage-guidance skill.
 
 **Headless/programmatic usage note**: vibe denies all tool calls by default in `-p` mode. For automation or QA, pass `--auto-approve --trust` (interactive sessions use the normal approval prompt, or pick a policy: `ask` / `accept-edits` / `smart-approve` / `auto-approve`).
 
-**QA / evaluation note**: vibe ships a builtin Mistral-cloud web connector (`web_search` / `open_url`) which is aggressively rate-limited on free tiers and competes with MCP tools for the model's attention. When testing or benchmarking this integration, disable it so results reflect the real chain:
+**QA / evaluation note**: vibe ships a builtin Mistral-cloud web connector (`free_search` / `open_url`) which is aggressively rate-limited on free tiers and competes with MCP tools for the model's attention. When testing or benchmarking this integration, disable it so results reflect the real chain:
 
 ```bash
-vibe --disabled-tools web_search --disabled-tools open_url
+vibe --disabled-tools free_search --disabled-tools open_url
 ```
 
 ## Bonus: runs fully local with omlx
@@ -45,9 +45,9 @@ display_name = "oMLX Ornith 35B (local)"
 
 | Tool | What it does |
 |---|---|
-| `search` | Web search across 25 keyless engines. Default: failure-aware fallback chain. Pin one with `engine`, or `engine: "all"` for **parallel fan-out with consensus-ranked results** — URLs confirmed by multiple independent engines rank higher. Supports `timeRange` for freshness-sensitive queries. |
-| `fetch` | Fetch any URL → clean markdown of the main content. |
-| `probe` | Live probe: per-engine latency, result counts, failure classes (quota/bot-wall/region). |
+| `free_search` | Web search across 25 keyless engines. Default: failure-aware fallback chain. Pin one with `engine`, or `engine: "all"` for **parallel fan-out with consensus-ranked results** — URLs confirmed by multiple independent engines rank higher. Supports `timeRange` for freshness-sensitive queries. |
+| `free_fetch` | Fetch any URL → clean markdown of the main content. |
+| `free_search_test` | Live probe: per-engine latency, result counts, failure classes (quota/bot-wall/region). |
 
 ## Optional: usage guidance via AGENTS.md
 
