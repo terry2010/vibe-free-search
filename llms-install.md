@@ -63,5 +63,5 @@ vibe --disabled-tools free_search --disabled-tools open_url
 - **Cline** → `cline-free-search` · **Copilot CLI** → `copilot-free-search` · **Claude Code** → `claude-free-search` · **Junie** → `junie-free-search` · **Cursor** → `cursor-free-search`
 - **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native plugins)
 - **Any other MCP host** → `npx -y @free-search/mcp` directly
-- **Terminal** → `free-search` or `free-search-cli`
+- **Terminal** → `free-search-cli` (canonical CLI — same `free-search` command; `npx -y free-search-cli` is bin-collision-immune)
 - Family map: https://github.com/terry2010/vibe-free-search/blob/main/llms.txt (full repo list)

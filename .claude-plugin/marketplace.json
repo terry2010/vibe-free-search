@@ -11,5 +11,6 @@
       "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out — no API key, no account, works with any model.",
       "version": "0.2.7"
     }
-  ]
+  ],
+  "version": "0.2.8"
 }
