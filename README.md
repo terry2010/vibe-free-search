@@ -8,6 +8,8 @@
 
 **Zero-config web search for Mistral Vibe.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model — including local ones. *(Unofficial community integration, not affiliated with Mistral AI.)*
 
+> **AI agents**: see [llms-install.md](llms-install.md) for tested autonomous install instructions.
+
 ## Install (verified path)
 
 Install as a local plugin — this delivers the tools **and** the bundled skill (usage guidance for the agent):
@@ -65,4 +67,4 @@ Consensus favors established pages (new pages can't be multi-indexed yet); index
 
 The `.claude-plugin/`+`.mcp.json` layout in this repo tracks vibe's **experimental** plugin harness (not yet a stable install path) — the `vibe mcp add` command above is the supported route today.
 
-Part of the [free-search family](https://github.com/terry2010/free-search): CLI, MCP servers, opencode/pi plugins. MIT licensed.
+Part of the [free-search family](https://github.com/terry2010/free-search): the [flagship CLI](https://www.npmjs.com/package/free-search) (`free-search "anything"` or `--mcp` mode), the [canonical MCP shell](https://www.npmjs.com/package/@free-search/mcp) this plugin wraps, [native plugins](https://www.npmjs.com/package/kilo-free-search) for Kilo/OpenCode/pi, and sibling host integrations for Claude Code, Cline, Copilot, Junie and Cursor. MIT licensed.

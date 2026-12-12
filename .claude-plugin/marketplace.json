@@ -1,6 +1,6 @@
 {
   "name": "free-search",
-  "description": "Zero-config keyless web search, fetch and engine health probes for Claude Code \u2014 consensus verification across 25 engines, no API key, works with any model.",
+  "description": "Zero-config keyless web search, fetch and engine health probes for Mistral Vibe — consensus verification across 25 engines, no API key, works with any model.",
   "owner": {
     "name": "terry2010"
   },
@@ -8,8 +8,8 @@
     {
       "name": "free-search",
       "source": "./",
-      "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out \u2014 no API key, no account, works with any model.",
-      "version": "0.2.6"
+      "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out — no API key, no account, works with any model.",
+      "version": "0.2.7"
     }
   ]
 }

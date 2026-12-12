@@ -1,29 +1,63 @@
 # vibe-free-search
 
-> Mistral Vibe plugin for keyless multi-engine web search — free search/fetch/probe tools, no API keys. Part of the free-search family.
+> Mistral Vibe plugin for keyless multi-engine web search — free_search/free_fetch/free_search_test tools, no API keys. Part of the free-search family.
 
 In plain words: this gives Mistral Vibe (the terminal coding agent) free web search via 25 keyless engines with cooldown-aware failover.
 
+## Which package?
+
+This repo is the **Mistral Vibe** integration — a Claude-format plugin repo whose MCP config wraps the canonical shell `@free-search/mcp`. Note: vibe's plugin harness is still experimental; the proven install path today is `vibe mcp add` (below). Pick by host:
+
+- **Mistral Vibe** → this repo's mcp.json, or `vibe mcp add` directly
+- **Cline** → `cline-free-search` · **Copilot CLI** → `copilot-free-search` · **Claude Code** → `claude-free-search` (flagship, also feeds Codex/Grok marketplaces)
+- **Cursor / Junie** → their `*-free-search` sibling repos
+- **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native in-process plugins, no MCP)
+- **Any other MCP host** → configure `npx -y @free-search/mcp` directly, or use the `free-search` / `free-search-cli` CLI which also has `--mcp` mode
+
+## Tool names on the wire
+
+This repo's mcp.json sets **no `FS_TOOL_*` env overrides**, so the server exposes its default names: **`free_search` / `free_fetch` / `free_search_test`**. (Siblings differ on purpose: cline/copilot/junie expose bare `search`/`fetch`/`probe`, cursor and this repo use the `free_*` defaults, the web_* shells expose `web_search`/`web_fetch`/`web_search_test`. Same engine layer — only the exposed names differ.)
+
+- `free_search(query, engine?, maxResults?, timeRange?)` — fallback chain by default; `engine` pins one id or `"all"` for consensus fan-out; `timeRange` filters recency ("24h"/"3d"/"1w"/"1mo"/ISO date)
+- `free_fetch(url, maxChars?)` — page → clean markdown
+- `free_search_test(engine?)` — live per-engine health probe
+
 ## Install
 
-- Verified path: `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp` — lands in ~/.vibe/config.toml
-- The plugin-repo format tracks vibe's experimental plugin harness; the MCP direct config is the proven install path
+- **Verified path**: `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp` — lands in `~/.vibe/config.toml`
+- **Plugin path (experimental)**: `git clone https://github.com/terry2010/vibe-free-search ~/.vibe/plugins/free-search` — delivers tools AND the bundled consensus-search skill; harness not yet stable
+- Pin policy: floating `@free-search/mcp` (no version) tracks shell updates; pin `@x.y.z` for a frozen snapshot
 
 ## Use
 
-- Permissions: vibe has four approval levels; for unattended runs use `--auto-approve --trust`
-- Works with local OpenAI-compatible models (omlx) — reasoning_field_name interlocks cleanly
+- Permissions: vibe has four approval levels (`ask`/`accept-edits`/`smart-approve`/`auto-approve`); headless `-p` mode denies everything — use `--auto-approve --trust` for automation/QA
+- QA note: vibe ships a builtin Mistral-cloud web connector (`free_search`/`open_url`) that is aggressively rate-limited on free tiers and competes with MCP tools — disable it when benchmarking: `vibe --disabled-tools free_search --disabled-tools open_url`
+- Works with local OpenAI-compatible models (omlx) — `reasoning_field_name` interlocks cleanly; zero cloud quota for the search layer
 
 ## Key facts
 
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Fan-out mode (`engine:"all"`) queries every healthy engine at once and ranks consensus results first — heavy weapon, use sparingly
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Debug log (off by default): `npx @free-search/mcp log on|status|off` or `{"debugLog": true}` in `~/.free-search/config.json` — one toggle covers every host
 - Live per-engine health probe built in — ask the agent which search engines are alive in your network
 - Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
 
 ## Family links
 
-- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/free-search-cli — terminal CLI shell
+- https://github.com/terry2010/vibe-free-search — this repo
+- https://github.com/terry2010/free-search — flagship CLI + `--mcp`
+- https://github.com/terry2010/free-search-cli · free-web-search — CLI twins
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-mcp — canonical MCP shell `@free-search/mcp` (this repo wraps it)
+- https://github.com/terry2010/free-mcp-search — unscoped MCP shell alias
+- https://github.com/terry2010/websearch-mcp — `@websearch/mcp` / `@websearch/cli` web_* shells
+- https://github.com/terry2010/claude-free-search — flagship host plugin (Claude Code + Codex/Grok marketplaces)
+- https://github.com/terry2010/cline-free-search · copilot-free-search · junie-free-search · cursor-free-search — other host integrations
+- https://github.com/terry2010/kilo-free-search · opencode-free-search · pi-free-search — native in-process plugins
+
+## Links
+
+- README: https://github.com/terry2010/vibe-free-search#readme
+- Install guide for agents: https://github.com/terry2010/vibe-free-search/blob/main/llms-install.md
+- Issues: https://github.com/terry2010/vibe-free-search/issues

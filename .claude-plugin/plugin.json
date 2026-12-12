@@ -1,8 +1,8 @@
 {
   "name": "free-search",
-  "displayName": "Free Search \u2014 keyless multi-engine web search",
-  "version": "0.2.6",
-  "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out \u2014 no API key, no account, works with any model.",
+  "displayName": "Free Search — keyless multi-engine web search",
+  "version": "0.2.7",
+  "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out — no API key, no account, works with any model.",
   "author": {
     "name": "terry2010"
   },
@@ -15,12 +15,16 @@
     "free",
     "keyless",
     "consensus",
-    "fetch"
+    "fetch",
+    "nodejs",
+    "javascript",
+    "agent-plugin",
+    "mistral-vibe"
   ],
   "extensions": {
     "ai.mistral.vibe": {
       "schemaVersion": 1,
-      "displayName": "Free Search \u2014 keyless multi-engine web search",
+      "displayName": "Free Search — keyless multi-engine web search",
       "toolNamespace": "free_search"
     }
   }
