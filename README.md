@@ -18,9 +18,9 @@ Install as a local plugin — this delivers the tools **and** the bundled skill 
 git clone https://github.com/terry2010/vibe-free-search ~/.vibe/plugins/free-search
 ```
 
-Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `free_search`, `free_fetch` and `free_search_test`. Requires Node.js — the MCP server runs via `npx -y @free-search/mcp` (canonical shell; first launch downloads it, cold-start can take a minute on slow networks).
+Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `free_search`, `free_fetch` and `free_search_test`. Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (canonical shell; first launch downloads it, cold-start can take a minute on slow networks).
 
-**Fallback without the skill**: direct MCP config — `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp`. Same tools, but no usage-guidance skill.
+**Fallback without the skill**: direct MCP config — `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp@0.5.2`. Same tools, but no usage-guidance skill.
 
 **Headless/programmatic usage note**: vibe denies all tool calls by default in `-p` mode. For automation or QA, pass `--auto-approve --trust` (interactive sessions use the normal approval prompt, or pick a policy: `ask` / `accept-edits` / `smart-approve` / `auto-approve`).
 

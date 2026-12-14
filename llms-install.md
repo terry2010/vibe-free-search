@@ -25,7 +25,7 @@ First run downloads the package (may take 30-60s). Expected output starts with `
 ## Step 3 — install in Vibe (verified path)
 
 ```bash
-vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp
+vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp@0.5.2
 ```
 
 This lands in `~/.vibe/config.toml`. No env overrides — the tools register as `free_search` / `free_fetch` / `free_search_test`.
@@ -62,6 +62,6 @@ vibe --disabled-tools free_search --disabled-tools open_url
 
 - **Cline** → `cline-free-search` · **Copilot CLI** → `copilot-free-search` · **Claude Code** → `claude-free-search` · **Junie** → `junie-free-search` · **Cursor** → `cursor-free-search`
 - **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native plugins)
-- **Any other MCP host** → `npx -y @free-search/mcp` directly
+- **Any other MCP host** → `npx -y @free-search/mcp@0.5.2` directly
 - **Terminal** → `free-search-cli` (canonical CLI — same `free-search` command; `npx -y free-search-cli` is bin-collision-immune)
 - Family map: https://github.com/terry2010/vibe-free-search/blob/main/llms.txt (full repo list)
