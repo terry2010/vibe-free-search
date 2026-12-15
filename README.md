@@ -6,7 +6,7 @@
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
 
 
-**Zero-config web search for Mistral Vibe.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model — including local ones. *(Unofficial community integration, not affiliated with Mistral AI.)*
+**Zero-config web search for Mistral Vibe.** 25 keyless engines with failure-aware fallback, cross-engine consensus ranking, page fetching, and live engine health probes. No API key. No account. Works with any model — including local ones. *(Unofficial community integration, not affiliated with Mistral AI.)*
 
 > **AI agents**: see [llms-install.md](llms-install.md) for tested autonomous install instructions.
 
@@ -18,9 +18,9 @@ Install as a local plugin — this delivers the tools **and** the bundled skill 
 git clone https://github.com/terry2010/vibe-free-search ~/.vibe/plugins/free-search
 ```
 
-Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `free_search`, `free_fetch` and `free_search_test`. Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (canonical shell; first launch downloads it, cold-start can take a minute on slow networks).
+Start a new session (or `/reload-plugins`), then `/plugins` should list `free-search` with tools `free_search`, `free_fetch` and `free_search_test`. Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.4` (canonical shell; first launch downloads it, cold-start can take a minute on slow networks).
 
-**Fallback without the skill**: direct MCP config — `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp@0.5.2`. Same tools, but no usage-guidance skill.
+**Fallback without the skill**: direct MCP config — `vibe mcp add free-search --transport stdio --command npx --arg=-y --arg=@free-search/mcp@0.5.4`. Same tools, but no usage-guidance skill.
 
 **Headless/programmatic usage note**: vibe denies all tool calls by default in `-p` mode. For automation or QA, pass `--auto-approve --trust` (interactive sessions use the normal approval prompt, or pick a policy: `ask` / `accept-edits` / `smart-approve` / `auto-approve`).
 
@@ -81,7 +81,7 @@ Only the **query text** you ask the agent to search (plus an optional language/m
 
 **Special cases**: SearXNG runs only against an instance you configure (`searxngUrl`) or the bundled public-instance list (opnxng.com, priv.au, searx.be, searx.tiekoetter.com, search.inetol.net, paulgo.io); TinyFish (`api.search.tinyfish.ai`) is available as an extra opt-in engine.
 
-**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json`, repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
+**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json` (loaded at server start — restart the host to apply), repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
 
 ## Optional: usage guidance via AGENTS.md
 
